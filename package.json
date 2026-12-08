@@ -1,0 +1,8 @@
+{
+  "name": "hms",
+  "private": true,
+  "scripts": {
+    "build": "cd Frontend && npm install --include=dev && npm run build && cd ../Backend && npm install",
+    "start": "node Backend/server.js"
+  }
+}

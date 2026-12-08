@@ -1,0 +1,70 @@
+/* Light theme. Dark is the default (index.css); everything here only applies when <html data-theme="light">.
+   The sidebar and the gradient page banners stay dark on purpose, like the Figma design. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef3f9;
+  --card: #ffffff;
+  --card-hi: #f3f7fc;
+  --line: #dbe4ef;
+  --line-2: #c5d3e3;
+  --tx: #0f1f33;
+  --tx2: #475b73;
+  --mut: #74869c;
+  --danger: #e11d48;
+}
+
+/* smooth cross-fade while switching */
+html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after { transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease, stroke .35s ease !important; }
+
+/* ---------- the toggle switch: the knob holds the current icon, the track shows the other one faintly ---------- */
+.thm { position: relative; flex: none; width: 62px; height: 34px; border-radius: 17px; border: 1px solid #1c304a; background: #0e1a2b; padding: 0; cursor: pointer; transition: background .3s, border-color .3s; }
+.thm-bg { position: absolute; top: 8px; width: 16px; height: 16px; fill: none; stroke: #6a82a2; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .3s; }
+.thm-bg-sun { right: 9px; } .thm-bg-moon { left: 9px; opacity: 0; }
+.thm.on .thm-bg-sun { opacity: 0; } .thm.on .thm-bg-moon { opacity: 1; }
+.thm-k { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #19d3c5, #0284c7); box-shadow: 0 2px 8px rgba(2,175,202,.45); transition: left .35s cubic-bezier(.3,1.3,.5,1), background .3s; }
+.thm.on .thm-k { left: 31px; background: linear-gradient(135deg, #ffd52a, #ff9a1f); box-shadow: 0 2px 8px rgba(255,170,30,.5); }
+.thm-i { position: absolute; width: 15px; height: 15px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .25s, transform .45s cubic-bezier(.3,1.4,.5,1); }
+.thm-moon { stroke: #031b25; } .thm-sun { stroke: #5a3300; opacity: 0; transform: rotate(-90deg) scale(.5); }
+.thm.on .thm-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+.thm.on .thm-sun { opacity: 1; transform: none; }
+:root[data-theme="light"] .thm { background: #fff; border-color: #cfdbea; }
+:root[data-theme="light"] .thm-bg { stroke: #74869c; }
+.bell { flex: none; }
+@media (prefers-reduced-motion: reduce) { .thm-k, .thm-i, .thm-bg { transition: none; } }
+
+/* ---------- hand-tuned light-theme touches ---------- */
+:root[data-theme="light"] { --teal: #0a9a94; }
+:root[data-theme="light"] .me small { color: #0a7f86; }
+:root[data-theme="light"] .pcell small, :root[data-theme="light"] td small { color: #0a8f8a; }
+:root[data-theme="light"] .dsh-card, :root[data-theme="light"] .card { box-shadow: 0 1px 2px rgba(20,40,70,.04), 0 8px 24px -12px rgba(20,40,70,.10); }
+:root[data-theme="light"] .dstat.on_duty, :root[data-theme="light"] .dstat { color: #047a46; }
+:root[data-theme="light"] .dstat.in_surgery { color: #8a6a00; }
+:root[data-theme="light"] .tb small, :root[data-theme="light"] td small, :root[data-theme="light"] .pt small { color: #0a8580; }
+/* department labels use bright pastel inline colours made for dark cards: darken them on white */
+:root[data-theme="light"] .ddept { filter: brightness(.58) saturate(1.35); }
+
+/* ---------- light sidebar ---------- */
+:root[data-theme="light"] .sidebar { background: linear-gradient(180deg, #ffffff, #eaf3fa); border-right: 1px solid #d6e2ee; color: #3b556f; }
+:root[data-theme="light"] .brand b { color: #0f2a40; }
+:root[data-theme="light"] .brand small { color: #0a7f9c; }
+:root[data-theme="light"] .brand::after { background: linear-gradient(90deg, #bcd6e6, #e1ecf5 80%); }
+:root[data-theme="light"] .sidebar nav a { color: #3b556f; }
+:root[data-theme="light"] .sidebar nav a:hover { background: rgba(2,132,199,.08); color: #0f2a40; }
+:root[data-theme="light"] .sidebar nav a.on { color: #fff; background: linear-gradient(90deg, #008abd, #0d9caf); box-shadow: 0 6px 16px -6px rgba(2,140,190,.55); }
+:root[data-theme="light"] .side-card { background: #fff; border-color: #d6e2ee; }
+:root[data-theme="light"] .side-card .row { color: #0f2a40; }
+:root[data-theme="light"] .side-card small { color: #5b7792; }
+
+/* ---------- light page banners (all pages) ---------- */
+:root[data-theme="light"] .dbanner, :root[data-theme="light"] .pbanner { background: linear-gradient(100deg, #e4f5fb 0%, #d6eef7 55%, #cbe7f3 100%); border-color: #bddbe9; box-shadow: 0 10px 30px -18px rgba(2,110,150,.35); }
+:root[data-theme="light"] .dsh-hero { background: linear-gradient(100deg, #e4f5fb 0%, #d6eef7 55%, #c9e6f2 100%); }
+:root[data-theme="light"] .dbanner .beat, :root[data-theme="light"] .pbanner .beat { stroke: #14a5a0; opacity: .9; }
+:root[data-theme="light"] .dtxt .eyebrow, :root[data-theme="light"] .dsh-hero .dtxt .eyebrow { color: #0a8580; }
+:root[data-theme="light"] .dtxt h1 { color: #0f2a40; }
+:root[data-theme="light"] .dsh-hero h1 .cy, :root[data-theme="light"] .dtxt h1 .cy { color: #0a8f9a; }
+:root[data-theme="light"] .dtxt h1 span[style], :root[data-theme="light"] .dtxt h1 em { color: #0a8f9a; }
+:root[data-theme="light"] .dchip { background: rgba(255,255,255,.75); border-color: #b6d5e4; color: #1f3d55; }
+:root[data-theme="light"] .pbanner .btn.ghost-b, :root[data-theme="light"] .pbanner .btn:not(.primary) { background: #fff; border-color: #b6d5e4; color: #0f2a40; }
+:root[data-theme="light"] .pbanner .btn.primary { background: #0288a6; color: #fff; box-shadow: 0 8px 22px rgba(2,136,166,.3); }
+:root[data-theme="light"] .pbanner .btn.primary:hover:not(:disabled) { background: #0399bb; }
+:root[data-theme="light"] .sidebar nav a:not(.on) .nbadge { background: #d3e8f5; color: #0b5f85; }
